@@ -1,0 +1,21 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# Environment & API secrets
+.env
+.env.local
+.env.*.local
+weather-dashboard/js/config.js
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+npm-debug.log*

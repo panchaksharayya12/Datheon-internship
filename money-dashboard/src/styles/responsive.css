@@ -1,0 +1,166 @@
+@media (max-width: 1240px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .charts-grid,
+  .reports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .insights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-controls-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  .app-main {
+    margin-left: 0;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .top-header-inner {
+    padding: 14px 20px;
+    flex-wrap: wrap;
+  }
+
+  .header-controls {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .header-search {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .app-content {
+    padding: 20px 20px 32px;
+  }
+
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-footer {
+    padding: 14px 20px;
+  }
+}
+
+@media (max-width: 780px) {
+  .tx-list-header {
+    display: none;
+  }
+
+  .tx-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'main amount'
+      'meta actions';
+    gap: 10px 12px;
+    padding: 14px;
+    border: 1px solid var(--border-color);
+  }
+
+  .tx-main-cell {
+    grid-area: main;
+  }
+
+  .tx-amount {
+    grid-area: amount;
+    align-self: start;
+  }
+
+  .tx-meta-inline {
+    grid-area: meta;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tx-actions {
+    grid-area: actions;
+    align-self: end;
+  }
+
+  .summary-grid-3,
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-controls-row {
+    grid-template-columns: 1fr;
+  }
+
+  .header-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-search {
+    width: 100%;
+  }
+
+  .month-selector-wrap {
+    flex-wrap: wrap;
+  }
+
+  .month-selector {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .form-row-2,
+  .currency-grid,
+  .diag-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-action-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .app-content {
+    padding: 16px 14px 28px;
+  }
+
+  .top-header-inner {
+    padding: 12px 14px;
+  }
+
+  .app-footer {
+    padding: 14px;
+  }
+}

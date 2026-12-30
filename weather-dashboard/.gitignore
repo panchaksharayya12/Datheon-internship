@@ -1,0 +1,11 @@
+# Local API keys & environment secrets (NEVER commit)
+js/config.js
+.env
+.env.local
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="TaskFlow logo">
+  <defs>
+    <linearGradient id="tf-grad" x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+    <linearGradient id="tf-sheen" x1="0" y1="0" x2="40" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#tf-grad)" />
+  <rect x="2" y="2" width="36" height="36" rx="11" fill="url(#tf-sheen)" />
+  <path d="M11.5 14.5H20.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.65" />
+  <path d="M11.5 20.5H16" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.65" />
+  <path d="M11.5 26.5H19" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.4" />
+  <path d="M18.5 21.5L22.5 25.5L30.5 16" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

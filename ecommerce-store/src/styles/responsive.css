@@ -1,0 +1,239 @@
+/* Laptop / Narrow Desktop — collapse center nav into drawer cleanly */
+@media (max-width: 1120px) {
+  .navbar__links {
+    display: none;
+  }
+
+  .icon-btn.navbar__menu-btn {
+    display: inline-flex;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .filter-bar__tools {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .filter-search {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .hero__title {
+    max-width: 14ch;
+  }
+
+  .hero-collage {
+    max-width: 640px;
+  }
+
+  .product-modal__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-modal__media {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: 2rem;
+  }
+
+  .product-modal__frame {
+    max-height: 290px;
+    aspect-ratio: 1 / 1;
+  }
+
+  .product-modal__details {
+    padding: 1.75rem 1.5rem 2rem;
+  }
+
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-summary {
+    border-left: none;
+    border-top: 1px solid var(--color-border);
+    padding: 1.75rem 1.5rem;
+  }
+
+  .checkout-main {
+    padding: 1.5rem;
+    margin-top: 0;
+  }
+
+  .order-confirmation {
+    padding: 1rem 1.5rem 2rem;
+    margin-top: 0;
+  }
+
+  .order-confirmation__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Landscape / Compact Tablet */
+@media (max-width: 680px) {
+  .navbar {
+    height: 66px;
+  }
+
+  .navbar-search {
+    display: none;
+  }
+
+  .announcement-bar__text {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    line-height: 1.35;
+  }
+
+  .announcement-bar__sep {
+    display: none;
+  }
+
+  .catalog-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .category-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .category-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .product-card__image-btn {
+    padding: 1.25rem 0.9rem;
+  }
+
+  .product-card__quickview {
+    display: none;
+  }
+
+  .product-card__body {
+    padding: 0.85rem;
+  }
+
+  .hero-collage {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card--lead {
+    min-height: 300px;
+  }
+
+  .hero-collage__stack {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .hero-card--sub {
+    min-height: 160px;
+  }
+
+  .hero__meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .modal-backdrop {
+    padding: 0.75rem;
+    align-items: flex-end;
+  }
+
+  .modal {
+    max-height: calc(100vh - 1.5rem);
+    border-radius: var(--radius-lg);
+  }
+
+  .product-modal__purchase {
+    flex-direction: column;
+  }
+
+  .qty-control {
+    justify-content: space-between;
+  }
+
+  .qty-control__input {
+    flex: 1;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-meta-strip {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer__bottom-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Very small mobile */
+@media (max-width: 440px) {
+  .brand-mark__word {
+    font-size: 1.42rem;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card__media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .hero__meta {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cart-drawer {
+    max-width: 100%;
+  }
+}

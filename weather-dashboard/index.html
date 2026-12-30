@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkyPulse — Live weather forecast and atmospheric climate telemetry dashboard powered by OpenWeatherMap." />
+  <meta name="theme-color" content="#060E1F" />
+  <title>SkyPulse — Live Weather Forecast &amp; Climate Telemetry</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body data-theme="default">
+  <!-- Dynamic Atmospheric Background Layers (pure CSS, zero runtime JS cost) -->
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmo-gradient atmo-default"></div>
+    <div class="atmo-gradient atmo-sunny"></div>
+    <div class="atmo-gradient atmo-clear-night"></div>
+    <div class="atmo-gradient atmo-clouds"></div>
+    <div class="atmo-gradient atmo-rain"></div>
+    <div class="atmo-gradient atmo-snow"></div>
+    <div class="atmo-gradient atmo-mist"></div>
+
+    <div class="atmo-orb orb-1"></div>
+    <div class="atmo-orb orb-2"></div>
+    <div class="atmo-sun-corona"></div>
+    <div class="atmo-stars"></div>
+    <div class="atmo-clouds-layer"></div>
+    <div class="atmo-rain-layer"></div>
+    <div class="atmo-snow-layer"></div>
+    <div class="atmo-mist-layer"></div>
+  </div>
+
+  <a href="#mainContent" class="skip-link">Skip to weather dashboard</a>
+
+  <div class="app-shell">
+    <!-- Top Navigation Bar -->
+    <header class="navbar glass-panel">
+      <div class="nav-brand">
+        <a href="./" class="brand-link" aria-label="SkyPulse home">
+          <img src="assets/logo.svg" alt="SkyPulse" class="brand-logo" width="152" height="37" />
+        </a>
+        <span class="brand-tagline">Climate Telemetry</span>
+      </div>
+
+      <div class="nav-search-wrap">
+        <form id="searchForm" class="search-form" role="search" novalidate autocomplete="off">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </span>
+          <label for="citySearchInput" class="sr-only">Search city name</label>
+          <input
+            type="text"
+            id="citySearchInput"
+            name="city"
+            class="search-input"
+            placeholder="Search city (e.g., Bengaluru, Tokyo, London, GB)…"
+            maxlength="100"
+            spellcheck="false"
+            aria-describedby="searchFeedback"
+          />
+          <button type="button" id="clearSearchBtn" class="search-clear-btn" aria-label="Clear search input" title="Clear" hidden>&times;</button>
+          <button type="submit" id="searchSubmitBtn" class="search-submit-btn">
+            <span class="btn-label">Search</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+        <p id="searchFeedback" class="search-feedback" role="alert" hidden></p>
+      </div>
+
+      <div class="nav-controls">
+        <button
+          type="button"
+          id="geoLocationBtn"
+          class="nav-btn icon-label-btn"
+          title="Detect my current location"
+          aria-label="Use my current location"
+        >
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="7" />
+            <circle cx="12" cy="12" r="2.2" />
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+          </svg>
+          <span class="nav-btn-text">Location</span>
+        </button>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button type="button" id="unitCBtn" class="unit-btn is-active" aria-pressed="true" title="Celsius and km/h">°C</button>
+          <button type="button" id="unitFBtn" class="unit-btn" aria-pressed="false" title="Fahrenheit and mph">°F</button>
+        </div>
+
+        <button
+          type="button"
+          id="apiKeyBtn"
+          class="nav-btn key-btn"
+          title="Configure OpenWeatherMap API key"
+          aria-haspopup="dialog"
+          aria-controls="apiKeyModal"
+        >
+          <span id="apiKeyStatusDot" class="status-dot status-missing" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7.5" cy="15.5" r="4.5" />
+            <path d="m10.7 12.3 9.3-9.3" />
+            <path d="m17 6 3 3" />
+          </svg>
+          <span id="apiKeyBtnLabel" class="nav-btn-text">Set API Key</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Recent Searches Bar -->
+    <section id="recentSearchesSection" class="recent-bar" aria-label="Recent searches" hidden>
+      <div class="recent-bar-inner">
+        <span class="recent-label">Recent:</span>
+        <div id="recentSearchesList" class="recent-list"></div>
+        <button type="button" id="clearRecentBtn" class="clear-recent-btn">Clear all</button>
+      </div>
+    </section>
+
+    <!-- Non-blocking Inline Error Banner (keeps last valid live data visible) -->
+    <div id="inlineErrorBanner" class="inline-banner-wrap" hidden></div>
+
+    <!-- Main Dashboard Container -->
+    <main id="mainContent" class="main-content" tabindex="-1">
+      <div id="dashboardContent"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <p class="footer-credit">
+          Built by <strong>Panchaksharayya</strong> ·
+          <a href="https://github.com/panchaksharayya12" target="_blank" rel="noopener noreferrer">github.com/panchaksharayya12</a>
+        </p>
+        <p class="footer-attribution">
+          Live weather data &amp; 5-day forecast by
+          <a href="https://openweathermap.org/" target="_blank" rel="noopener noreferrer">OpenWeatherMap</a>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Accessible API Key Settings Modal -->
+  <div id="apiKeyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apiKeyModalTitle" hidden>
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <div>
+          <h2 id="apiKeyModalTitle" class="modal-title">OpenWeatherMap API Settings</h2>
+          <div id="modalKeyStatus" class="modal-status-row"></div>
+        </div>
+        <button type="button" id="closeApiKeyModalBtn" class="modal-close-btn" aria-label="Close settings modal">&times;</button>
+      </div>
+
+      <p class="modal-intro">
+        Paste your free OpenWeatherMap API key below to stream live weather telemetry.
+        Your key is saved <strong>only locally in this browser</strong> (<code>localStorage</code> key: <code>weather_owm_api_key</code>) and is never sent anywhere except OpenWeatherMap.
+      </p>
+
+      <form id="apiKeyForm" class="modal-form" novalidate>
+        <label for="apiKeyInput" class="input-label">API Key</label>
+        <div class="key-input-group">
+          <input
+            type="password"
+            id="apiKeyInput"
+            class="modal-input"
+            placeholder="Paste your 32-character API key…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="apiKeyHint apiKeyModalError"
+          />
+          <button type="button" id="toggleKeyVisibilityBtn" class="toggle-vis-btn" aria-label="Show API key" aria-pressed="false">Show</button>
+        </div>
+        <p id="apiKeyHint" class="field-hint">
+          Need a key? <a href="https://home.openweathermap.org/api_keys" target="_blank" rel="noopener noreferrer">Create a free key on OpenWeatherMap</a>. New keys typically activate within 10–120 minutes.
+        </p>
+        <p id="apiKeyModalError" class="modal-feedback" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" id="clearApiKeyBtn" class="btn btn-danger-ghost" hidden>Clear Saved Key</button>
+          <div class="modal-actions-right">
+            <button type="button" id="cancelApiKeyModalBtn" class="btn btn-ghost">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save &amp; Connect</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Accessible Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Classic script tags loaded in strict dependency order (no CORS issues on file://) -->
+  <!-- Default loads config.example.js to avoid 404 console errors when js/config.js is absent. -->
+  <script src="js/config.example.js"></script>
+  <script src="js/weatherApi.js"></script>
+  <script src="js/forecast.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node / tooling (if used locally)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
